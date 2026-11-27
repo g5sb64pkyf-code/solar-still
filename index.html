@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solar Still · Group 3</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f7f5;--card:#fff;--ink:#111816;--mute:#66706c;--line:#e2e6e3;--acc:#0b7a75;--acc2:#e8a317;--water:#7db7d6;--warn:#c8402d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1311;--card:#161d1a;--ink:#eef2ef;--mute:#8d9a94;--line:#26302c;--acc:#3cc4b8;--acc2:#f2b84b;--water:#4a86a8;--warn:#ef6b57}}
+:root[data-theme="dark"]{--bg:#0e1311;--card:#161d1a;--ink:#eef2ef;--mute:#8d9a94;--line:#26302c;--acc:#3cc4b8;--acc2:#f2b84b;--water:#4a86a8;--warn:#ef6b57}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:20px 18px 40px}
+h1{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:6px 0 14px;font-weight:600}
+nav{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:20px}
+nav a{flex:1;text-align:center;padding:9px 0;border-radius:9px;color:var(--mute);text-decoration:none;font-size:14px;font-weight:600}
+nav a.on{background:var(--ink);color:var(--bg)}
+section{display:none}section.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:26px;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
+p.s{color:var(--mute);margin:0 0 18px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:12px;color:var(--mute);display:block;margin-bottom:4px}
+input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus{outline:2px solid var(--acc);border-color:transparent}
+.big{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.big small{font-size:18px;color:var(--mute);font-weight:500;margin-left:4px}
+.k{font-size:12px;color:var(--mute);margin-top:4px}
+.bar{height:6px;background:var(--line);border-radius:6px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.m{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.m small{font-size:13px;color:var(--mute);font-weight:500}
+svg{width:100%;height:auto;display:block}
+.sw{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.sw:first-of-type{border:0}
+.dot{width:34px;height:34px;border-radius:10px;flex:none}
+.sw b{display:block;font-size:15px}.sw span{font-size:13px;color:var(--mute)}
+.sw em{margin-left:auto;font-style:normal;font-weight:700;font-size:15px;text-align:right;white-space:nowrap}
+.step{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.step:first-of-type{border:0}
+.chk{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);flex:none;display:grid;place-items:center;color:transparent;font-size:14px;transition:.2s}
+.step.d .chk{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.step.d span{color:var(--mute);text-decoration:line-through}
+.haz{border-left:3px solid var(--warn);padding:2px 0 2px 12px;margin:12px 0}
+.haz b{display:block;font-size:14px}.haz span{font-size:13px;color:var(--mute)}
+.v{animation:rise 3s ease-in infinite;opacity:0}
+@keyframes rise{0%{opacity:0;transform:translateY(0)}20%{opacity:.9}100%{opacity:0;transform:translateY(-62px)}}
+.dr{animation:slide 4s linear infinite;opacity:0}
+@keyframes slide{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:1;transform:translate(-120px,33px)}}
+.ray{stroke-dasharray:6 6;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-12}}
+@media (prefers-reduced-motion:reduce){.v,.dr,.ray{animation:none;opacity:.8}}
+</style></head><body><main>
+<h1>Hybrid Solar Still · Group 3</h1>
+<nav><a href="#calc" data-t="calc">Calculator</a><a href="#diagram" data-t="diagram">Inside</a><a href="#safety" data-t="safety">Safety</a></nav>
+
+<section id="calc">
+<h2>Live efficiency</h2><p class="s">Read the two displays on the front panel, then enter this run.</p>
+<div class="card"><div class="grid">
+<div><label>Basin temp (°C)</label><input id="bt" type="number" inputmode="decimal" value="58"></div>
+<div><label>Glass temp (°C)</label><input id="gt" type="number" inputmode="decimal" value="29"></div>
+<div><label>Run time (min)</label><input id="rt" type="number" inputmode="decimal" value="60"></div>
+<div><label>Distillate (mL)</label><input id="dv" type="number" inputmode="decimal" value="40"></div>
+<div><label>Feed TDS (ppm)</label><input id="fi" type="number" inputmode="decimal" value="4000"></div>
+<div><label>Output TDS (ppm)</label><input id="fo" type="number" inputmode="decimal" value="15"></div></div></div>
+<div class="card"><div class="k" style="margin:0 0 6px">Salt removal</div><div class="big"><span id="o1">0</span><small>%</small></div><div class="bar"><i id="b1"></i></div></div>
+<div class="grid">
+<div class="card"><div class="k" style="margin:0 0 4px">Condensation gradient</div><div class="m"><span id="o2">0</span><small> °C ΔT</small></div></div>
+<div class="card"><div class="k" style="margin:0 0 4px">Production rate</div><div class="m"><span id="o3">0</span><small> mL/hr</small></div></div>
+<div class="card"><div class="k" style="margin:0 0 4px">Projected daily yield</div><div class="m"><span id="o4">0</span><small> L/m²·day</small></div><div class="k">6 sun hours · 0.096 m² basin</div></div>
+<div class="card"><div class="k" style="margin:0 0 4px">Evaporation power</div><div class="m"><span id="o5">0</span><small> W</small></div><div class="k">ΔHvap ≈ 2,260 kJ/kg</div></div></div>
+</section>
+
+<section id="diagram">
+<h2>Inside the still</h2><p class="s">Live cross-section. Nothing to open, nothing to disturb.</p>
+<div class="card"><svg viewBox="0 0 400 250" role="img" aria-label="Animated cross-section of the solar still">
+<g stroke="var(--acc2)" stroke-width="2" stroke-linecap="round"><line class="ray" x1="230" y1="4" x2="250" y2="52"/><line class="ray" x1="270" y1="4" x2="290" y2="42"/><line class="ray" x1="310" y1="4" x2="330" y2="34"/></g>
+<polygon points="40,215 40,150 360,60 360,215" fill="none" stroke="var(--mute)" stroke-width="10" stroke-linejoin="round" opacity=".35"/>
+<line x1="40" y1="150" x2="360" y2="60" stroke="var(--water)" stroke-width="4" stroke-linecap="round"/>
+<rect x="90" y="176" width="240" height="26" rx="3" fill="var(--ink)"/>
+<rect x="94" y="180" width="232" height="14" fill="var(--water)" opacity=".85"/>
+<g fill="var(--water)"><circle class="v" cx="130" cy="176" r="4"/><circle class="v" cx="175" cy="176" r="3" style="animation-delay:.8s"/><circle class="v" cx="220" cy="176" r="4" style="animation-delay:1.6s"/><circle class="v" cx="265" cy="176" r="3" style="animation-delay:.4s"/><circle class="v" cx="300" cy="176" r="4" style="animation-delay:2.2s"/></g>
+<g fill="var(--water)"><circle class="dr" cx="190" cy="108" r="3"/><circle class="dr" cx="250" cy="90" r="3" style="animation-delay:1.3s"/><circle class="dr" cx="300" cy="76" r="3" style="animation-delay:2.6s"/></g>
+<rect x="44" y="146" width="40" height="7" rx="3" fill="var(--acc)" transform="rotate(-15.7 44 146)"/>
+<path d="M40 155 Q22 160 18 190" fill="none" stroke="var(--acc)" stroke-width="3"/>
+<path d="M6 195 h24 l-4 -10 v-8 h-16 v8z" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="9" y="196" width="18" height="12" fill="var(--water)" opacity=".6"/>
+<g font-size="11" fill="var(--ink)" font-family="system-ui,sans-serif"><text x="205" y="24" fill="var(--acc2)">Sunlight</text><text x="150" y="238" fill="var(--mute)">Brine · 1.5 cm · ~58 °C</text><text x="205" y="138" fill="var(--mute)">Pure vapor rises</text><text x="60" y="118" fill="var(--mute)">Glass ~29 °C: condenses</text><text x="38" y="226" fill="var(--mute)">Distillate</text></g>
+</svg></div>
+<div class="card"><b>The cycle</b><p class="s" style="margin:6px 0 0">Sun heats the brine. Water evaporates, salt and dye stay behind. Vapor hits the cooler glass, condenses, slides down the 30° slope into the gutter, and drains to the flask.</p></div>
+<div class="card"><b style="display:block;margin-bottom:4px">Proof in a dropper</b>
+<div class="sw"><div class="dot" style="background:#fff;border:1px solid var(--line)"></div><div><b>Brackish feed</b><span>Milky white precipitate</span></div><em>4,000 ppm</em></div>
+<div class="sw"><div class="dot" style="background:repeating-linear-gradient(45deg,#e9ecea,#e9ecea 3px,#fff 3px,#fff 6px);border:1px solid var(--line)"></div><div><b>Lab tap water</b><span>Light haze</span></div><em>240 ppm</em></div>
+<div class="sw"><div class="dot" style="background:var(--water);opacity:.35"></div><div><b>Still distillate</b><span>Crystal clear · no Cl⁻</span></div><em>&lt; 15 ppm</em></div>
+<p class="k">0.1 M AgNO₃ test: Ag⁺ + Cl⁻ → AgCl↓</p></div>
+</section>
+
+<section id="safety">
+<h2>Safe operation</h2><p class="s">Tap each step as you complete it.</p>
+<div class="card" id="steps">
+<div class="step"><div class="chk">✓</div><span><b>1 · Fill</b><br>Brine to 1.5 cm depth, no more.</span></div>
+<div class="step"><div class="chk">✓</div><span><b>2 · Seal</b><br>Seat the glass roof on the gasket, airtight.</span></div>
+<div class="step"><div class="chk">✓</div><span><b>3 · Power</b><br>Connect 12 V panel or DC adapter, switch on.</span></div>
+<div class="step"><div class="chk">✓</div><span><b>4 · Shut down</b><br>Switch off and cool fully before draining.</span></div></div>
+<div class="card"><b>Hazard controls</b>
+<div class="haz"><b>Hot surfaces</b><span>Basin exceeds 60 °C. Do not open while running.</span></div>
+<div class="haz"><b>Electrical</b><span>12 V DC only. Keep wire splices dry.</span></div>
+<div class="haz"><b>Chemical</b><span>0.1 M AgNO₃ stains skin. Nitrile gloves and goggles.</span></div></div>
+</section>
+</main>
+<script>
+(function(){
+var T=["calc","diagram","safety"];
+function show(){var h=(location.hash||"#calc").slice(1);if(T.indexOf(h)<0)h="calc";
+T.forEach(function(t){document.getElementById(t).classList.toggle("on",t===h)});
+document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.dataset.t===h)})}
+window.addEventListener("hashchange",show);show();
+function n(id){return parseFloat(document.getElementById(id).value)||0}
+function set(id,v,d){document.getElementById(id).textContent=isFinite(v)?v.toFixed(d):"–"}
+function calc(){
+var fi=n("fi"),fo=n("fo"),rt=n("rt"),dv=n("dv");
+var eff=fi>0?Math.max(0,Math.min(100,(fi-fo)/fi*100)):0;
+var rate=rt>0?dv/(rt/60):0;
+set("o1",eff,1);document.getElementById("b1").style.width=eff+"%";
+set("o2",n("bt")-n("gt"),1);set("o3",rate,1);
+set("o4",rate*6/1000/0.096,2);set("o5",rate*2.26/3.6,1)}
+document.querySelectorAll("#calc input").forEach(function(i){i.addEventListener("input",calc)});
+setTimeout(calc,50);
+document.querySelectorAll(".step").forEach(function(s){s.addEventListener("click",function(){s.classList.toggle("d")})});
+})();
+</script></body></html>
