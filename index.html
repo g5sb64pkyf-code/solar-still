@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Solar Still · Group 3</title>
+<title>ReClaim Still · Group 3</title>
 <style>
 :root{--bg:#f3efe4;--card:#fbf9f2;--ink:#14201d;--mute:#5d6a65;--line:#d8d2c0;--acc:#0b6b66;--amb:#d98e04;--water:#4a86a8;--warn:#c8402d;--ok:#1f9d55}
 @media (prefers-color-scheme:dark){:root{--bg:#0e1513;--card:#16201d;--ink:#eee9db;--mute:#93a29b;--line:#2a3733;--acc:#3cc4b8;--amb:#f2b84b;--ok:#3ecf7d;--warn:#ef6b57}}
@@ -61,32 +61,39 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 4px;t
 .lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:8px}.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .wig{animation:wig .6s}@keyframes wig{20%{transform:rotate(-14deg)}50%{transform:rotate(12deg) scale(1.1)}80%{transform:rotate(-6deg)}}
 @media (prefers-reduced-motion:reduce){.v,.dr,#lamp,.haz.hot{animation:none;opacity:.8}}
-</style></head><body>
+a.btn{display:inline-block;text-decoration:none;margin:4px}a.btn.o{background:transparent;color:var(--ink)}summary{cursor:pointer}</style></head><body>
 <div id="tint"></div>
 <main>
 <header><button id="drop" aria-label="Tap the droplet for a fun fact"><svg viewBox="0 0 40 52" width="44" height="56"><path id="dp" d="M20 3C20 3 5 22 5 33a15 15 0 0030 0C35 22 20 3 20 3z" fill="var(--water)" stroke="var(--ink)" stroke-width="2.2"/><circle cx="14.5" cy="33" r="1.8" fill="var(--ink)"/><circle cx="25.5" cy="33" r="1.8" fill="var(--ink)"/><path d="M15 39q5 4.5 10 0" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-<div class="ttl"><b>Solar Still</b></div>
+<div class="ttl"><b>ReClaim Still</b></div>
 <div class="ppm"><b id="ppm">4,000</b><span>PPM</span></div><button id="demo" class="pill">▶ Demo</button></header>
-<nav><a href="#calc" data-t="calc">Calculator</a><a href="#diagram" data-t="diagram">Inside</a><a href="#safety" data-t="safety">Safety</a><a href="#log" data-t="log">Log</a></nav>
+<nav><a href="#rc" data-t="rc">ReClaim</a><a href="#calc" data-t="calc">Calculator</a><a href="#diagram" data-t="diagram">Inside</a><a href="#safety" data-t="safety">Safety</a><a href="#log" data-t="log">Log</a><a href="#why" data-t="why">Why?</a></nav>
 
+<section id="rc"><div class="card" style="text-align:center;padding:28px 16px"><div style="font:700 34px/1.15 Georgia,serif">Lab waste in.<br><span style="color:var(--acc)">Lab water out.</span></div><p>ReClaim recovers rinse water from dye-and-salt waste, and shows the proof.</p><p><a class="btn" href="#diagram">See inside</a> <a class="btn o" href="#why">Ask us why</a></p></div>
+<div class="card" style="text-align:center;font-weight:700">Collect → Heat → Condense → Test → Rinse</div>
+<div class="card">Teaching labs make dye-and-salt wastewater and also need distilled water. ReClaim is a lab-scale still that recovers rinse water from that waste, and measures how well it does it. It is not drinking water and not an energy saver.</div>
+<div class="card"><div class="grid"><div><label>Feed loaded (mL)</label><input id="vf" type="number" value="200"></div><div><label>Electricity price per kWh</label><input id="ep" type="number"></div><div><label>Bottled distilled price per L</label><input id="bp" type="number"></div></div></div>
+<div class="grid"><div class="card"><div class="k">Water recovered</div><div class="m"><span id="r1">–</span><small> %</small></div></div><div class="card"><div class="k">Waste volume left</div><div class="m"><span id="r2">–</span><small> mL</small></div></div><div class="card"><div class="k">Energy per litre</div><div class="m"><span id="r3">–</span><small> kWh/L</small></div><div class="k">Minimum to evaporate ≈ 0.63</div></div><div class="card"><div class="k">Electricity cost per litre</div><div class="m"><span id="r4">–</span></div><div class="k">Bottled: <span id="r5">–</span></div></div></div></section>
+<section id="why"><h2>Why does it work?</h2><p class="s">Tap a question.</p><details class="card"><summary><b>Why heat it if it never boils?</b></summary><p>Water evaporates from the surface at any temperature. Heat makes it happen faster.</p></details><details class="card"><summary><b>Why does the salt stay behind?</b></summary><p>Salt barely evaporates at these temperatures, so only water vapour rises.</p></details><details class="card"><summary><b>Why does water form on the lid?</b></summary><p>The lid is cooler. Vapour loses heat there and turns back into liquid.</p></details><details class="card"><summary><b>Why is the lid sloped?</b></summary><p>So drops slide into the channel instead of falling back.</p></details><details class="card"><summary><b>Why 12 V and not mains?</b></summary><p>Low voltage is much safer near water.</p></details><details class="card"><summary><b>Why keep the water shallow?</b></summary><p>Less water warms up faster, so the first drop comes sooner.</p></details><details class="card"><summary><b>What does the TDS meter measure?</b></summary><p>Conductivity, shown as ppm. It can miss dyes and other uncharged substances.</p></details><details class="card"><summary><b>What does silver nitrate show?</b></summary><p>Chloride makes a white precipitate. A clear sample means little or no chloride.</p></details><details class="card"><summary><b>Is it drinking water?</b></summary><p>No. It is for rinsing. Volatile contaminants can carry over.</p></details></section>
 <section id="calc"><h2>Live efficiency</h2><p class="s">Read the two panel displays, then enter this run. Watch the water clear.</p>
 <div class="card"><div class="grid">
 <div><label>Basin temp (°C)</label><input id="bt" type="number" inputmode="decimal" value="58"></div>
 <div><label>Glass temp (°C)</label><input id="gt" type="number" inputmode="decimal" value="29"></div>
 <div><label>Run time (min)</label><input id="rt" type="number" inputmode="decimal" value="60"></div>
-<div><label>Distillate (mL)</label><input id="dv" type="number" inputmode="decimal" value="40"></div>
+<div><label>Distillate (mL)</label><input id="dv" type="number" inputmode="decimal" value="15"></div>
+<div><label>Heater power (W)</label><input id="hp" type="number" value="25"></div>
 <div><label>Feed TDS (ppm)</label><input id="fi" type="number" inputmode="decimal" value="4000"></div>
 <div><label>Output TDS (ppm)</label><input id="fo" type="number" inputmode="decimal" value="15"></div></div></div>
 <div class="card"><div class="k" style="margin:0 0 6px">Salt removal</div><div class="big"><span id="o1">0</span><small>%</small></div><div class="bar"><i id="b1"></i></div></div>
 <div class="grid">
 <div class="card"><div class="k">Condensation gradient</div><div class="m"><span id="o2">0</span><small> °C ΔT</small></div></div>
 <div class="card"><div class="k">Production rate</div><div class="m"><span id="o3">0</span><small> mL/hr</small></div></div>
-<div class="card"><div class="k">Projected daily yield</div><div class="m"><span id="o4">0</span><small> L/m²·day</small></div><div class="k">6 sun hours · 0.096 m²</div></div>
-<div class="card"><div class="k">Evaporation power</div><div class="m"><span id="o5">0</span><small> W</small></div><div class="k">ΔHvap ≈ 2,260 kJ/kg</div></div></div></section>
+<div class="card"><div class="k">Energy per litre</div><div class="m"><span id="o4">0</span><small> kWh/L</small></div><div class="k">Heater only</div></div>
+<div class="card"><div class="k">Evaporation power</div><div class="m"><span id="o5">0</span><small> W</small></div><div class="k">Heater efficiency <span id="o6">–</span>%</div></div></div></section>
 
-<section id="diagram"><h2>Inside the still</h2><p class="s">Drag the sun. Then test the water.</p>
-<div class="card"><svg id="sv" viewBox="0 0 400 250" role="img" aria-label="Animated cross-section of the solar still">
-<g id="sun"><circle r="11" fill="var(--amb)"/><g stroke="var(--amb)" stroke-width="2.2" stroke-linecap="round"><line x1="0" y1="17" x2="0" y2="23"/><line x1="-14" y1="12" x2="-18" y2="17"/><line x1="14" y1="12" x2="18" y2="17"/></g></g>
+<section id="diagram"><h2>Inside the still</h2><p class="s">Set the heater. Then test the water.</p>
+<div class="card"><svg id="sv" viewBox="0 0 400 250" role="img" aria-label="Animated cross-section of the electric still">
+<rect id="pad" x="90" y="204" width="240" height="8" rx="4" fill="var(--amb)"/>
 <polygon points="40,215 40,150 360,60 360,215" fill="none" stroke="var(--mute)" stroke-width="10" stroke-linejoin="round" opacity=".4"/>
 <line x1="40" y1="150" x2="360" y2="60" stroke="var(--water)" stroke-width="4" stroke-linecap="round"/>
 <rect x="90" y="176" width="240" height="26" rx="3" fill="var(--ink)"/><rect x="94" y="180" width="232" height="14" fill="var(--water)" opacity=".85"/>
@@ -95,8 +102,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 4px;t
 <rect x="44" y="146" width="40" height="7" rx="3" fill="var(--acc)" transform="rotate(-15.7 44 146)"/>
 <path d="M40 155Q22 160 18 190" fill="none" stroke="var(--acc)" stroke-width="3"/><path d="M6 195h24l-4-10v-8h-16v8z" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="9" y="196" width="18" height="12" fill="var(--water)" opacity=".6"/>
 <g font-size="11" fill="var(--mute)" font-family="system-ui,sans-serif"><text x="150" y="238">Brine · 1.5 cm</text><text x="206" y="138">Pure vapor rises</text><text x="62" y="118">Glass condenses it</text><text x="4" y="226">Distillate</text></g></svg>
-<label style="margin-top:8px">Sunlight <span id="sl" style="float:right">Basin ≈ 28 °C · illustration</span></label><input id="sun_r" type="range" min="0" max="100" value="55"></div>
-<div class="card"><b style="font:700 18px Georgia,serif">Molecule view</b><p class="k" style="margin:2px 0 10px">More sunlight, more water escapes. Salt and dye can’t follow.</p><canvas id="mv" aria-label="Particle animation: water escapes from brine while salt ions and dye stay behind"></canvas>
+<label style="margin-top:8px">Heater power <span id="sl" style="float:right">Basin ≈ 28 °C · illustration</span></label><input id="heat_r" type="range" min="0" max="100" value="55"></div>
+<div class="card"><b style="font:700 18px Georgia,serif">Molecule view</b><p class="k" style="margin:2px 0 10px">More heat, more water escapes. Salt and dye can’t follow.</p><canvas id="mv" aria-label="Particle animation: water escapes from brine while salt ions and dye stay behind"></canvas>
 <div class="lg"><span><i style="background:var(--water)"></i>Water</span><span><i style="background:var(--amb)"></i>Na⁺</span><span><i style="background:var(--acc)"></i>Cl⁻</span><span><i style="background:#1d3f8f"></i>Dye</span></div>
 <div class="k">Pure water collected: <b id="mc">0</b> droplets</div></div>
 <div class="card"><b style="font:700 18px Georgia,serif">Chloride test</b><p class="k" style="margin:2px 0 12px">0.1 M AgNO₃ · Ag⁺ + Cl⁻ → AgCl↓</p>
@@ -110,7 +117,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 4px;t
 <div class="card" id="steps">
 <div class="step"><div class="chk">✓</div><span><b>1 · Fill</b><br>Brine to 1.5 cm, no more.</span></div>
 <div class="step"><div class="chk">✓</div><span><b>2 · Seal</b><br>Seat the glass on the gasket, airtight.</span></div>
-<div class="step"><div class="chk">✓</div><span><b>3 · Power</b><br>Connect 12 V panel or adapter, switch on.</span></div>
+<div class="step"><div class="chk">✓</div><span><b>3 · Power</b><br>Connect the 12 V adapter and heater, switch on.</span></div>
 <div class="step"><div class="chk">✓</div><span><b>4 · Shut down</b><br>Switch off and cool before draining.</span></div></div>
 <div class="card"><div id="ready"><i id="lamp"></i><span id="rt2">0 of 4 steps</span></div></div>
 <div class="card"><b>Hazard controls</b>
@@ -120,7 +127,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 4px;t
 
 <section id="log"><h2>Trial log</h2><p class="s">Saved on this phone only. Copy it into the memo.</p>
 <div class="card"><div class="grid">
-<div><label>Mode</label><select id="lm"><option>Solar only</option><option>Solar + heater</option><option>Control</option></select></div>
+<div><label>Mode</label><select id="lm"><option>Heater low</option><option>Heater full</option><option>Control (heater off)</option></select></div>
 <div><label>Run time (min)</label><input id="lt" type="number" inputmode="decimal"></div>
 <div><label>Distillate (mL)</label><input id="lv" type="number" inputmode="decimal"></div>
 <div><label>Feed TDS</label><input id="lf" type="number" inputmode="decimal" value="4000"></div>
@@ -132,8 +139,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 4px;t
 <button id="snd" aria-pressed="false" aria-label="Sound off">🔇</button><div id="toast"></div><div id="cap"><span id="ct"></span><button class="pill" id="stop" style="color:var(--bg);border-color:var(--bg)">Stop</button></div>
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)},T=["calc","diagram","safety","log"];
-function show(){var h=(location.hash||"#calc").slice(1);window.scrollTo(0,0);if(T.indexOf(h)<0)h="calc";T.forEach(function(t){$(t).classList.toggle("on",t===h)});document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.dataset.t===h)})}
+var $=function(i){return document.getElementById(i)},T=["rc","why","calc","diagram","safety","log"];
+function show(){var h=(location.hash||"#rc").slice(1);window.scrollTo(0,0);if(T.indexOf(h)<0)h="rc";T.forEach(function(t){$(t).classList.toggle("on",t===h)});document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.dataset.t===h)})}
 window.addEventListener("hashchange",show);show();window.addEventListener("load",function(){setTimeout(function(){window.scrollTo(0,0)},0)});
 function n(i){return parseFloat($(i).value)||0}
 function setv(i,v,d){$(i).textContent=isFinite(v)?v.toFixed(d):"–"}
@@ -141,10 +148,11 @@ var cur=n("fi")||4000,raf;
 function paint(){var f=n("fi")||4000,cl=Math.max(0,Math.min(1,1-cur/f));$("ppm").textContent=Math.round(cur).toLocaleString("en-US");$("tint").style.opacity=(1-cl)*.55;$("dp").setAttribute("fill-opacity",1-cl*.85)}
 function clear(to,ms){cancelAnimationFrame(raf);var from=cur,t0=performance.now();(function s(t){var p=Math.min(1,(t-t0)/ms);p=1-Math.pow(1-p,3);cur=from+(to-from)*p;paint();if(p<1)raf=requestAnimationFrame(s)})(t0)}
 function calc(){var fi=n("fi"),fo=n("fo"),rt=n("rt"),dv=n("dv"),e=fi>0?Math.max(0,Math.min(100,(fi-fo)/fi*100)):0,r=rt>0?dv/(rt/60):0;
-setv("o1",e,1);$("b1").style.width=e+"%";setv("o2",n("bt")-n("gt"),1);setv("o3",r,1);setv("o4",r*6/1000/.096,2);setv("o5",r*2.26/3.6,1);clear(fo,700)}
-document.querySelectorAll("#calc input").forEach(function(i){i.addEventListener("input",calc)});
+setv("o1",e,1);$("b1").style.width=e+"%";setv("o2",n("bt")-n("gt"),1);setv("o3",r,1);var P=n("hp"),vf=n("vf"),k=dv>0?P*rt/60/dv:NaN,w=r*2.26/3.6;setv("o4",k,2);setv("o5",w,1);setv("o6",P>0?w/P*100:NaN,0);
+var ok=vf>0&&dv<=vf;setv("r1",ok?dv/vf*100:NaN,1);setv("r2",ok?vf-dv:NaN,0);setv("r3",k,2);setv("r4",n("ep")>0?k*n("ep"):NaN,2);$("r5").textContent=n("bp")>0?n("bp").toFixed(2):"–";clear(fo,700)}
+document.querySelectorAll("#calc input,#rc input").forEach(function(i){i.addEventListener("input",calc)});
 calc();cur=n("fi")||4000;paint();setTimeout(function(){clear(n("fo"),3200)},500);
-var sr=$("sun_r");function sun(){var s=+sr.value/100,x=60+s*280,y=44-Math.sin(s*Math.PI)*24;$("sun").setAttribute("transform","translate("+x+","+y+")");$("sv").style.setProperty("--vd",(4.4-s*3.4)+"s");$("sl").textContent="Basin ≈ "+Math.round(28+s*35)+" °C · illustration"}
+var sr=$("heat_r");function sun(){var s=+sr.value/100;$("pad").setAttribute("opacity",.15+s*.85);$("sv").style.setProperty("--vd",(4.4-s*3.4)+"s");$("sl").textContent=Math.round(s*100)+"% · illustration"}
 sr.addEventListener("input",sun);sun();
 function test(k){$("b_"+k).classList.add("go")}
 document.querySelectorAll("[data-s]").forEach(function(b){b.addEventListener("click",function(){test(b.dataset.s)})});
@@ -173,7 +181,7 @@ function say(m){$("ct").textContent=m;$("cap").style.display="flex"}
 $("stop").addEventListener("click",stop);
 $("demo").addEventListener("click",function(){stop();run=[];reset();st.forEach(function(s){s.classList.remove("d")});ready();var t=0;
 function at(ms,f){t+=ms;run.push(setTimeout(f,t))}
-at(0,function(){location.hash="#diagram";sr.value=0;sun();say("1 · Sunlight heats the brine")});
+at(0,function(){location.hash="#diagram";sr.value=0;sun();say("1 · The 12 V heater warms the brine")});
 for(var i=1;i<=20;i++)(function(i){at(i==1?600:200,function(){sr.value=i*5;sun()})})(i);
 at(500,function(){say("2 · Pure vapor rises. Salt stays behind.")});
 at(3000,function(){say("3 · Chloride test: the feed turns milky");test("feed")});
@@ -181,7 +189,7 @@ at(2800,function(){say("…and the distillate stays clear");test("dist")});
 at(3000,function(){location.hash="#calc";say("4 · Salt removed: "+$("o1").textContent+"%");clear(n("fo"),2500)});
 at(3500,function(){location.hash="#safety";say("5 · Pre-flight before every run")});
 for(var j=0;j<4;j++)(function(j){at(900,function(){st[j].classList.add("d");wig();ready()})})(j);
-at(1600,function(){say("Ready to run. That’s the Solar Still.")});at(2600,stop)});
+at(1600,function(){say("Ready to run. That’s the ReClaim Still.")});at(2600,stop)});
 var snd=false,ac,lastDrip=0;
 function tone(f,d,v,dl){if(!snd||!ac)return;var t0=ac.currentTime+(dl||0),o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+d+.02)}
 function drip(){if(!snd||!ac)return;var now=performance.now();if(now-lastDrip<220)return;lastDrip=now;var t0=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.setValueAtTime(900+Math.random()*500,t0);o.frequency.exponentialRampToValueAtTime(320,t0+.12);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.16,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+.24);o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+.26)}
